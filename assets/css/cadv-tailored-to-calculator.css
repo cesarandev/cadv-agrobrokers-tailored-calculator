@@ -12,10 +12,12 @@
 	--cadv-tt-danger: #8a1f12;
 	--cadv-tt-focus: #1f4f46;
 	color: var(--cadv-tt-ink);
+	display: block;
 	font-family: "Poppins", Arial, sans-serif;
 	line-height: 1.5;
 	margin: 18px auto;
-	max-width: 1120px;
+	max-width: none;
+	min-width: 0;
 	width: 100%;
 }
 
