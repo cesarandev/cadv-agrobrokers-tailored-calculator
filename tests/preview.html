@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="es">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Vista previa Tailored To</title>
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Exo:wght@600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+	<link rel="stylesheet" href="../assets/css/cadv-tailored-to-calculator.css">
+	<style>body{background:#f5f0e8;margin:0;padding:32px 18px}</style>
+</head>
+<body>
+	<section class="cadv-tt" style="--cadv-tt-accent:#203212" data-cadv-tt-calculator>
+		<header class="cadv-tt__intro">
+			<span class="cadv-tt__eyebrow">Tailored To · Simulador</span>
+			<h2>Construya su perfil Tailored To</h2>
+			<p>Una simulación guiada para preparar una solicitud de fertilización personalizada.</p>
+			<div class="cadv-tt__notice"><strong>Alcance de esta versión:</strong> genera una fórmula N-P₂O₅-K₂O demostrativa. No calcula dosis, no reemplaza análisis ni constituye una recomendación agronómica.</div>
+		</header>
+		<form class="cadv-tt__wizard" data-cadv-tt-wizard novalidate>
+			<nav class="cadv-tt__progress" aria-label="Progreso">
+				<div class="cadv-tt__progress-item is-active" data-cadv-tt-progress="1"><span>1</span><strong>Cultivo</strong></div>
+				<div class="cadv-tt__progress-item" data-cadv-tt-progress="2"><span>2</span><strong>Lote</strong></div>
+				<div class="cadv-tt__progress-item" data-cadv-tt-progress="3"><span>3</span><strong>Diagnóstico</strong></div>
+				<div class="cadv-tt__progress-item" data-cadv-tt-progress="4"><span>4</span><strong>Aplicación</strong></div>
+				<div class="cadv-tt__progress-item" data-cadv-tt-progress="5"><span>5</span><strong>Manejo</strong></div>
+				<div class="cadv-tt__progress-item" data-cadv-tt-progress="6"><span>6</span><strong>Resultado</strong></div>
+			</nav>
+			<div class="cadv-tt__message" data-cadv-tt-message role="status"></div>
+			<fieldset class="cadv-tt__step is-active" data-cadv-tt-step="1">
+				<legend>¿Cuál es su cultivo?</legend>
+				<p>Seleccione el cultivo para construir un perfil demostrativo.</p>
+				<div class="cadv-tt__crop-grid">
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="palma" required><span class="cadv-tt__leaf">⌁</span><strong>Palma de aceite</strong></label>
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="banano" required><span class="cadv-tt__leaf">⌁</span><strong>Banano</strong></label>
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="arroz" required><span class="cadv-tt__leaf">⌁</span><strong>Arroz</strong></label>
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="maiz" required><span class="cadv-tt__leaf">⌁</span><strong>Maíz</strong></label>
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="cafe" required><span class="cadv-tt__leaf">⌁</span><strong>Café</strong></label>
+					<label class="cadv-tt__choice-card"><input type="radio" name="crop" value="aguacate" required><span class="cadv-tt__leaf">⌁</span><strong>Aguacate Hass</strong></label>
+				</div>
+				<div class="cadv-tt__nav cadv-tt__nav--end"><button type="button" class="cadv-tt__button cadv-tt__button--primary" data-cadv-tt-next>Siguiente <span>→</span></button></div>
+			</fieldset>
+			<fieldset class="cadv-tt__step" data-cadv-tt-step="2" hidden>
+				<legend>Contexto productivo</legend>
+				<p>Estos datos contextualizan la solicitud, pero no sustituyen los análisis del predio.</p>
+				<div class="cadv-tt__field-grid">
+					<label class="cadv-tt__field"><span>Ubicación del lote *</span><input type="text" name="location" required></label>
+					<label class="cadv-tt__field"><span>Área *</span><span class="cadv-tt__input-unit"><input type="number" name="area" min="0.1" step="0.1" required><em>ha</em></span></label>
+					<label class="cadv-tt__field"><span>Etapa *</span><select name="stage" required><option value="">Seleccione</option><option value="production">Producción o llenado</option></select></label>
+					<label class="cadv-tt__field"><span>Meta de rendimiento *</span><span class="cadv-tt__input-unit"><input type="number" name="yield_goal" min="0.1" step="0.1" required><em>t/ha</em></span></label>
+					<label class="cadv-tt__field cadv-tt__field--full"><span>Sistema de aplicación *</span><select name="application" required><option value="">Seleccione</option><option value="soil">Aplicación al suelo</option><option value="fertigation">Fertirriego</option></select></label>
+				</div>
+				<div class="cadv-tt__nav"><button type="button" class="cadv-tt__button cadv-tt__button--outline" data-cadv-tt-back>← Atrás</button><button type="button" class="cadv-tt__button cadv-tt__button--primary" data-cadv-tt-next>Siguiente →</button></div>
+			</fieldset>
+			<fieldset class="cadv-tt__step" data-cadv-tt-step="3" hidden>
+				<legend>Lectura cualitativa para la simulación</legend>
+				<p>No interprete estas selecciones como resultados de laboratorio.</p>
+				<div class="cadv-tt__nutrient"><strong>Nitrógeno (N)</strong><div class="cadv-tt__segmented"><label><input type="radio" name="n_level" value="low" required><span>Bajo</span></label><label><input type="radio" name="n_level" value="medium"><span>Medio</span></label><label><input type="radio" name="n_level" value="high"><span>Alto</span></label></div></div>
+				<div class="cadv-tt__nutrient"><strong>Fósforo (P)</strong><div class="cadv-tt__segmented"><label><input type="radio" name="p_level" value="low" required><span>Bajo</span></label><label><input type="radio" name="p_level" value="medium"><span>Medio</span></label><label><input type="radio" name="p_level" value="high"><span>Alto</span></label></div></div>
+				<div class="cadv-tt__nutrient"><strong>Potasio (K)</strong><div class="cadv-tt__segmented"><label><input type="radio" name="k_level" value="low" required><span>Bajo</span></label><label><input type="radio" name="k_level" value="medium"><span>Medio</span></label><label><input type="radio" name="k_level" value="high"><span>Alto</span></label></div></div>
+				<div class="cadv-tt__exclusions"><strong>Precauciones conocidas</strong><label><input type="checkbox" name="exclude_boron">Evitar boro hasta confirmar su necesidad</label><label><input type="checkbox" name="exclude_copper">Evitar cobre por suficiencia o exceso</label></div>
+				<details class="cadv-tt__converter"><summary>Conversor técnico elemental ↔ óxido</summary><p>Convierte unidades; no determina requerimientos ni dosis.</p><div class="cadv-tt__converter-grid"><label><span>Conversión</span><select data-cadv-tt-conversion><option value="2.2914">P → P₂O₅</option></select></label><label><span>Valor elemental</span><input type="number" data-cadv-tt-elemental></label><label><span>Valor como óxido</span><input type="text" data-cadv-tt-oxide readonly></label></div></details>
+				<div class="cadv-tt__nav"><button type="button" class="cadv-tt__button cadv-tt__button--outline" data-cadv-tt-back>← Atrás</button><button type="button" class="cadv-tt__button cadv-tt__button--primary" data-cadv-tt-next>Siguiente →</button></div>
+			</fieldset>
+			<fieldset class="cadv-tt__step" data-cadv-tt-step="4" hidden>
+				<legend>Aplicación, riego y agua</legend>
+				<p>La fuente correcta depende también de cómo se aplica y de la calidad del agua.</p>
+				<div class="cadv-tt__nav"><button type="button" class="cadv-tt__button cadv-tt__button--outline" data-cadv-tt-back>← Atrás</button><button type="button" class="cadv-tt__button cadv-tt__button--primary" data-cadv-tt-next>Siguiente →</button></div>
+			</fieldset>
+			<fieldset class="cadv-tt__step" data-cadv-tt-step="5" hidden>
+				<legend>Manejo actual y prioridades</legend>
+				<p>Últimos datos para orientar las 4R y preparar la revisión técnica.</p>
+				<div class="cadv-tt__nav"><button type="button" class="cadv-tt__button cadv-tt__button--outline" data-cadv-tt-back>← Atrás</button><button type="button" class="cadv-tt__button cadv-tt__button--primary" data-cadv-tt-next>Crear simulación →</button></div>
+			</fieldset>
+			<section class="cadv-tt__step cadv-tt__result" data-cadv-tt-step="6" hidden>
+				<span class="cadv-tt__result-badge">Fórmula simulada</span><h3 data-cadv-tt-result-formula>--</h3><p data-cadv-tt-result-context></p>
+				<div class="cadv-tt__result-grid"><div><strong>N</strong><span data-cadv-tt-result-n>--</span></div><div><strong>P₂O₅</strong><span data-cadv-tt-result-p>--</span></div><div><strong>K₂O</strong><span data-cadv-tt-result-k>--</span></div></div>
+				<div class="cadv-tt__dose-block"><strong>Dosis y cantidad total</strong><span>Pendientes de análisis de suelo, análisis foliar y validación de la meta de rendimiento.</span></div>
+				<div class="cadv-tt__readiness"><div class="cadv-tt__section-heading"><strong>Preparación del expediente</strong><span data-cadv-tt-result-readiness></span></div><div class="cadv-tt__evidence-grid" data-cadv-tt-result-evidence></div></div>
+				<div class="cadv-tt__result-details"><div><h4>Por qué se construyó así</h4><ul data-cadv-tt-result-notes></ul></div><div><h4>Información pendiente</h4><ul data-cadv-tt-result-missing></ul></div></div>
+				<p class="cadv-tt__disclaimer">La fórmula mostrada es un ejercicio demostrativo y no una composición garantizada de Tailored To.</p>
+				<div class="cadv-tt__result-actions"><button type="button" class="cadv-tt__button cadv-tt__button--gold" data-cadv-tt-open-contact>Enviar al equipo técnico</button><a class="cadv-tt__button cadv-tt__button--whatsapp" data-cadv-tt-whatsapp>Consultar por WhatsApp</a></div>
+				<div class="cadv-tt__nav"><button type="button" class="cadv-tt__button cadv-tt__button--outline" data-cadv-tt-back>← Atrás</button><button type="reset" class="cadv-tt__button cadv-tt__button--outline">Empezar de nuevo</button></div>
+			</section>
+		</form>
+		<dialog class="cadv-tt__dialog" data-cadv-tt-dialog><button type="button" class="cadv-tt__dialog-close" data-cadv-tt-close-contact>×</button><span class="cadv-tt__eyebrow">Revisión Tailored To</span><h3>Enviar la simulación al equipo técnico</h3><p>Guardaremos el expediente y un asesor podrá solicitar los análisis necesarios.</p><form data-cadv-tt-contact-form><div class="cadv-tt__field-grid"><label class="cadv-tt__field"><span>Nombre *</span><input name="full_name" required></label><label class="cadv-tt__field"><span>Correo *</span><input type="email" name="email" required></label><label class="cadv-tt__field"><span>Teléfono *</span><input name="phone" required></label><label class="cadv-tt__field"><span>Empresa</span><input name="company"></label></div><label class="cadv-tt__privacy"><input type="checkbox" name="privacy_acceptance" required>Acepto la Política de Privacidad.</label><div class="cadv-tt__message" data-cadv-tt-contact-message></div><button class="cadv-tt__button cadv-tt__button--primary cadv-tt__button--full">Guardar y enviar solicitud</button></form></dialog>
+	</section>
+	<script>
+	window.CADVTailoredTo={ajaxUrl:"/mock",previewAction:"preview",submitAction:"submit",nonce:"demo",whatsappBase:"https://wa.me/573164781412",messages:{required:"Completa los campos obligatorios.",loading:"Construyendo la simulación...",saving:"Guardando la solicitud...",error:"Error de prueba."}};
+	window.fetch=function(){return Promise.resolve({ok:true,json:function(){return Promise.resolve({success:true,data:{result:{formula:"10-8-27",n:10,p2o5:8,k2o:27,crop_label:"Palma de aceite",readiness_label:"3 de 5 bloques contextualizados",evidence_status:[{label:"Meta de rendimiento",status:"declared",text:"Declarada; pendiente de validación"},{label:"Análisis de suelo",status:"partial",text:"Identificado; falta revisar el informe"},{label:"Análisis foliar",status:"pending",text:"No disponible"},{label:"Agua y riego",status:"not_required",text:"No aplica en esta etapa"},{label:"Validación Tailored To",status:"pending",text:"Requiere revisión técnica"}],notes:["Perfil relativo construido con los datos declarados.","Se priorizó el potasio en esta simulación de experiencia."],missing_requirements:["Informe completo del análisis de suelo.","Informe completo del análisis foliar.","Validación agronómica de la meta de rendimiento."]}}})}})};
+	</script>
+	<script src="../assets/js/cadv-tailored-to-calculator.js"></script>
+</body>
+</html>

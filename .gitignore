@@ -1,0 +1,3 @@
+dist/
+.php-parser-cache/
+node_modules/
